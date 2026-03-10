@@ -92,7 +92,7 @@ nontonfilm/
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/nontonfilm.git
+   git clone https://github.com/abdkupang/nontonfilm.git
    ```
 
 2. **Place in web root**
