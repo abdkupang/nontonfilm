@@ -1,0 +1,396 @@
+/**
+ * NontonFilm — Upload Styles
+ */
+
+.upload-page {
+    max-width: 720px;
+    margin: 40px auto;
+    padding: 0 16px;
+}
+
+.upload-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.upload-area {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+/* Dropzone */
+.upload-dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    min-height: 400px;
+    border: 2px dashed var(--border-color);
+    border-radius: var(--radius-lg);
+    margin: 16px;
+    transition: all var(--transition-normal);
+    cursor: pointer;
+}
+
+.upload-dropzone.dragover {
+    border-color: var(--accent-start);
+    background: var(--accent-glow);
+}
+
+.dropzone-icon {
+    color: var(--text-tertiary);
+    margin-bottom: 16px;
+    animation: float1 4s ease-in-out infinite;
+}
+
+.dropzone-text {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.dropzone-hint {
+    font-size: 13px;
+    color: var(--text-tertiary);
+    margin-bottom: 20px;
+}
+
+.dropzone-btn {
+    cursor: pointer;
+}
+
+/* Upload Form (after file selected) */
+.upload-form {
+    display: flex;
+    flex-direction: column;
+}
+
+@media (min-width: 768px) {
+    .upload-form {
+        flex-direction: row;
+    }
+}
+
+.upload-preview-section {
+    flex: 1;
+    padding: 20px;
+    border-right: 1px solid var(--border-color);
+}
+
+.upload-preview {
+    aspect-ratio: 9/16;
+    max-height: 500px;
+    background: #000;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.upload-preview video,
+.upload-preview img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Type selector */
+.upload-type-selector {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.type-option {
+    flex: 1;
+    cursor: pointer;
+}
+
+.type-option input {
+    display: none;
+}
+
+.type-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    transition: all var(--transition-fast);
+    text-align: center;
+}
+
+.type-option input:checked+.type-label {
+    border-color: var(--accent-start);
+    background: var(--accent-glow);
+    color: var(--accent-start);
+}
+
+/* Upload details */
+.upload-details {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.detail-group {
+    margin-bottom: 16px;
+}
+
+.detail-group textarea {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    font-size: 14px;
+    resize: vertical;
+    min-height: 120px;
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color var(--transition-fast);
+}
+
+.detail-group textarea:focus {
+    border-color: var(--accent-start);
+}
+
+.caption-count {
+    text-align: right;
+    font-size: 12px;
+    color: var(--text-tertiary);
+    margin-top: 6px;
+}
+
+.upload-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: auto;
+}
+
+/* Upload Progress */
+.upload-progress {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    min-height: 400px;
+}
+
+.progress-circle {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin-bottom: 20px;
+}
+
+.progress-circle svg {
+    transform: rotate(-90deg);
+}
+
+.progress-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 700;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.progress-label {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+
+/* ═══════════════════════════════════════════
+   MUSIC INPUT
+   ═══════════════════════════════════════════ */
+
+.music-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    transition: border-color var(--transition-fast);
+}
+
+.music-input-wrap:focus-within {
+    border-color: var(--accent-start);
+}
+
+.music-input-wrap svg {
+    color: var(--text-tertiary);
+    flex-shrink: 0;
+}
+
+.music-input-wrap input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.music-input-wrap input::placeholder {
+    color: var(--text-tertiary);
+}
+
+
+/* ═══════════════════════════════════════════
+   STORY UPLOAD
+   ═══════════════════════════════════════════ */
+
+.story-text-input {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-size: 14px;
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color var(--transition-fast);
+}
+
+.story-text-input:focus {
+    border-color: var(--accent-start);
+}
+
+.story-color-picker {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.color-option {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-full);
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.color-option:hover {
+    transform: scale(1.15);
+}
+
+.color-option.active {
+    border-color: var(--accent-start);
+    box-shadow: 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--accent-start);
+}
+
+.story-preview-box {
+    aspect-ratio: 9/16;
+    max-height: 420px;
+}
+
+
+/* ═══════════════════════════════════════════
+   PROFILE AVATAR LINK & ADD STORY BADGE
+   ═══════════════════════════════════════════ */
+
+.profile-avatar-link {
+    position: relative;
+    display: block;
+    cursor: pointer;
+}
+
+.profile-add-story-badge {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 22px;
+    height: 22px;
+    background: var(--accent-gradient);
+    color: #fff;
+    border: 2px solid var(--bg-primary);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE FIXES
+   ═══════════════════════════════════════════ */
+
+/* Upload page mobile */
+@media (max-width: 767px) {
+    .upload-page {
+        margin: 16px auto;
+        padding: 0 8px;
+    }
+
+    .upload-dropzone {
+        padding: 40px 16px;
+        min-height: 280px;
+        margin: 8px;
+    }
+
+    .upload-form {
+        flex-direction: column;
+    }
+
+    .upload-preview-section {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: 12px;
+    }
+
+    .upload-preview {
+        max-height: 350px;
+    }
+
+    .upload-details {
+        padding: 16px;
+    }
+
+    .upload-type-selector {
+        flex-wrap: wrap;
+    }
+
+    .upload-title {
+        font-size: 18px;
+    }
+
+    .upload-actions {
+        flex-direction: column;
+    }
+
+    .upload-actions .btn-primary,
+    .upload-actions .btn-secondary {
+        width: 100%;
+    }
+}

@@ -1,0 +1,422 @@
+/**
+ * NontonFilm — Profile Styles
+ */
+
+/* Profile Header */
+.profile-header {
+    display: flex;
+    gap: 40px;
+    padding: 40px 20px;
+    align-items: flex-start;
+}
+
+@media (max-width: 767px) {
+    .profile-header {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        padding: 20px 16px;
+        text-align: center;
+    }
+}
+
+.profile-avatar-wrapper {
+    flex-shrink: 0;
+}
+
+.profile-top {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+@media (max-width: 767px) {
+    .profile-top {
+        justify-content: center;
+    }
+}
+
+.profile-username {
+    font-size: 22px;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.profile-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+/* Profile Stats */
+.profile-stats {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 16px;
+}
+
+@media (max-width: 767px) {
+    .profile-stats {
+        justify-content: center;
+        gap: 24px;
+        padding: 16px 0;
+        border-top: 1px solid var(--border-color);
+        border-bottom: 1px solid var(--border-color);
+        width: 100%;
+    }
+}
+
+.stat {
+    display: flex;
+    gap: 4px;
+    text-decoration: none;
+    color: inherit;
+    align-items: baseline;
+}
+
+@media (max-width: 767px) {
+    .stat {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+.stat-count {
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.stat-label {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* Bio */
+.profile-bio {
+    max-width: 400px;
+}
+
+@media (max-width: 767px) {
+    .profile-bio {
+        max-width: none;
+    }
+}
+
+.bio-name {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 2px;
+}
+
+.bio-text {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+.bio-link {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--accent-start);
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+/* Profile Tabs */
+.profile-tabs {
+    display: flex;
+    justify-content: center;
+    border-top: 1px solid var(--border-color);
+    gap: 40px;
+}
+
+.profile-tab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 16px 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--text-tertiary);
+    text-decoration: none;
+    border-top: 1px solid transparent;
+    margin-top: -1px;
+    transition: all var(--transition-fast);
+}
+
+.profile-tab.active {
+    color: var(--text-primary);
+    border-top-color: var(--text-primary);
+}
+
+/* Post Grid */
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    padding-bottom: 40px;
+}
+
+.grid-item {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: var(--bg-input);
+}
+
+.grid-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity var(--transition-fast);
+}
+
+.grid-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.grid-item:hover .grid-overlay {
+    opacity: 1;
+}
+
+.grid-stat {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.grid-reel-icon {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}
+
+.profile-empty {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    gap: 16px;
+    color: var(--text-tertiary);
+}
+
+.profile-empty h3 {
+    color: var(--text-primary);
+    font-size: 20px;
+}
+
+/* Edit Profile */
+.edit-profile-page {
+    max-width: 560px;
+    margin: 40px auto;
+}
+
+.edit-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.edit-avatar-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background: var(--bg-elevated);
+    border-radius: var(--radius-lg);
+    margin-bottom: 24px;
+}
+
+.edit-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.edit-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.edit-avatar-name {
+    font-weight: 600;
+    font-size: 16px;
+    display: block;
+}
+
+.edit-avatar-btn {
+    color: var(--accent-start);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity var(--transition-fast);
+}
+
+.edit-avatar-btn:hover {
+    opacity: 0.8;
+}
+
+.edit-field {
+    margin-bottom: 20px;
+}
+
+.edit-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+.edit-field input,
+.edit-field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color var(--transition-fast);
+}
+
+.edit-field input:focus,
+.edit-field textarea:focus {
+    border-color: var(--accent-start);
+}
+
+.edit-field textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.edit-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+}
+
+.alert-success {
+    padding: 12px 16px;
+    background: rgba(0, 200, 83, 0.1);
+    border: 1px solid rgba(0, 200, 83, 0.2);
+    border-radius: var(--radius-sm);
+    color: var(--color-success);
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+/* Followers Page */
+.followers-page {
+    max-width: 560px;
+    margin: 0 auto;
+    padding-top: 20px;
+}
+
+.followers-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+}
+
+.followers-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    color: var(--text-primary);
+    transition: opacity var(--transition-fast);
+}
+
+.back-btn:hover {
+    opacity: 0.7;
+}
+
+.follow-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.follow-tab {
+    flex: 1;
+    text-align: center;
+    padding: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: all var(--transition-fast);
+}
+
+.follow-tab.active {
+    color: var(--text-primary);
+    border-bottom-color: var(--text-primary);
+}
+
+.follow-list {
+    padding: 8px 0;
+}
+
+.follow-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+}
+
+.follow-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: inherit;
+    flex: 1;
+}
+
+.follow-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-full);
+    object-fit: cover;
+}
+
+.follow-name {
+    font-weight: 600;
+    font-size: 14px;
+    display: block;
+}
+
+.follow-fullname {
+    font-size: 13px;
+    color: var(--text-tertiary);
+}

@@ -1,0 +1,31 @@
+# Configuration (contains credentials)
+config.php
+
+# Upload directories (user content)
+uploads/avatars/*
+uploads/videos/*
+uploads/thumbnails/*
+uploads/stories/*
+!uploads/avatars/.gitkeep
+!uploads/videos/.gitkeep
+!uploads/thumbnails/.gitkeep
+!uploads/stories/.gitkeep
+
+# Development/debug files
+verify.php
+migrate_alter.php
+migrate_music.php
+
+# IDE & OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Composer (if used later)
+/vendor/
+composer.lock

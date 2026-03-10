@@ -1,0 +1,306 @@
+/**
+ * NontonFilm — Feed Styles
+ */
+
+/* Stories Bar */
+.stories-bar {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 8px;
+}
+
+.stories-bar::-webkit-scrollbar {
+    display: none;
+}
+
+.story-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.story-item .story-ring.viewed {
+    background: var(--border-color);
+}
+
+.story-username {
+    font-size: 11px;
+    color: var(--text-secondary);
+    max-width: 66px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.add-story {
+    position: relative;
+}
+
+.add-story-plus {
+    position: absolute;
+    bottom: 20px;
+    right: 8px;
+    width: 18px;
+    height: 18px;
+    background: var(--accent-start);
+    color: #fff;
+    border-radius: var(--radius-full);
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--bg-primary);
+    line-height: 1;
+}
+
+/* Post Card */
+.post-card {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    animation: fadeIn 0.3s ease;
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+}
+
+.post-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.post-user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    object-fit: cover;
+}
+
+.post-user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.post-username {
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.post-time {
+    font-size: 12px;
+    color: var(--text-tertiary);
+}
+
+.post-more-btn {
+    color: var(--text-secondary);
+}
+
+.post-more-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Post Media */
+.post-media {
+    position: relative;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--bg-card);
+    cursor: pointer;
+}
+
+.post-media video,
+.post-media img {
+    width: 100%;
+    display: block;
+}
+
+.post-media video {
+    max-height: 600px;
+    object-fit: contain;
+    background: #000;
+}
+
+.post-media img {
+    max-height: 600px;
+    object-fit: cover;
+}
+
+.post-play-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.post-media:hover .post-play-overlay {
+    opacity: 1;
+}
+
+.post-play-overlay svg {
+    width: 48px;
+    height: 48px;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
+}
+
+/* Post Actions */
+.post-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0 8px;
+}
+
+.action-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+    color: var(--text-primary);
+    font-size: 13px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.action-btn:hover {
+    background: var(--bg-hover);
+}
+
+.action-btn svg {
+    width: 22px;
+    height: 22px;
+    transition: all var(--transition-fast);
+}
+
+.action-btn.liked svg {
+    color: var(--color-like);
+    fill: var(--color-like);
+}
+
+.action-btn.reposted {
+    color: var(--color-success);
+}
+
+.action-btn.reposted svg {
+    stroke: var(--color-success);
+}
+
+/* Post Info */
+.post-likes {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 0 4px;
+}
+
+.post-caption-area {
+    padding: 0 4px;
+}
+
+.post-caption {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.post-caption .caption-username {
+    font-weight: 600;
+    margin-right: 6px;
+}
+
+.post-caption-more {
+    color: var(--text-tertiary);
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.post-view-comments {
+    color: var(--text-tertiary);
+    font-size: 14px;
+    padding: 4px;
+    cursor: pointer;
+    display: block;
+    margin-top: 4px;
+}
+
+/* Feed Loading / Empty */
+.feed-loading {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 20px 0;
+}
+
+.post-skeleton {
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.skeleton-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.feed-empty,
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    gap: 16px;
+}
+
+.empty-state svg {
+    color: var(--text-tertiary);
+    opacity: 0.5;
+}
+
+.empty-state h3 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.empty-state p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    max-width: 300px;
+}
+
+/* Verified badge */
+.verified-badge {
+    display: inline-block;
+    vertical-align: middle;
+}

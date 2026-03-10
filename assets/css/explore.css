@@ -1,0 +1,114 @@
+/**
+ * NontonFilm — Explore Styles
+ */
+
+.explore-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+}
+
+.explore-header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.explore-search-btn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    transition: background var(--transition-fast);
+}
+
+.explore-search-btn:hover {
+    background: var(--bg-hover);
+}
+
+.explore-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+}
+
+.explore-grid .grid-large {
+    grid-row: span 2;
+    grid-column: span 2;
+}
+
+/* Search */
+.search-header {
+    padding: 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--bg-primary);
+}
+
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    background: var(--bg-elevated);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    transition: border-color var(--transition-fast);
+}
+
+.search-form:focus-within {
+    border-color: var(--accent-start);
+}
+
+.search-form input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    color: var(--text-primary);
+}
+
+.search-form svg {
+    color: var(--text-tertiary);
+    flex-shrink: 0;
+}
+
+.search-section {
+    margin-bottom: 32px;
+}
+
+.search-section-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.search-users {
+    display: flex;
+    flex-direction: column;
+}
+
+.search-user-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    text-decoration: none;
+    color: inherit;
+    transition: opacity var(--transition-fast);
+}
+
+.search-user-item:hover {
+    opacity: 0.8;
+}
